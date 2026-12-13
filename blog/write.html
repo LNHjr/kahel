@@ -48,6 +48,11 @@
       <input type="text" id="title" maxlength="110">
       <div class="count" id="c-title"></div>
 
+      <label for="seoTitle">Search title (optional)</label>
+      <p class="hint">A shorter title for the Google results page, if your title is long. Keep it under 52 characters; Kahel adds “| Kahel” at the end. Leave it empty to use your title.</p>
+      <input type="text" id="seoTitle" maxlength="70">
+      <div class="count" id="c-seo"></div>
+
       <label for="description">Description (shows in Google and on Facebook)</label>
       <p class="hint">One or two sentences. Aim for 120 to 160 characters.</p>
       <textarea id="description" style="min-height:80px;font-family:inherit;font-size:inherit" maxlength="200"></textarea>
@@ -125,6 +130,9 @@
   function counters() {
     var t = val("title").length, d = val("description").length, w = (val("body").match(/\S+/g) || []).length;
     $("c-title").textContent = t + " characters (under 60 is best)"; $("c-title").className = "count" + (t > 70 ? " bad" : "");
+    var st = val("seoTitle").length;
+    $("c-seo").textContent = st ? st + " characters (under 52 is best)" : "";
+    $("c-seo").className = "count" + (st > 52 ? " bad" : "");
     $("c-desc").textContent = d + " characters (120 to 160 is best)"; $("c-desc").className = "count" + (d > 160 ? " bad" : "");
     $("c-body").textContent = w + " words" + (w < 300 ? " (Google prefers 600 or more for guides)" : "");
   }
@@ -135,7 +143,7 @@
     $("p-meta").textContent = val("category") + " · " + val("date");
     $("p-body").innerHTML = B.md($("body").value);
   }
-  ["title","description","category","date","video","body"].forEach(function (id) { $(id).addEventListener("input", preview); });
+  ["title","seoTitle","description","category","date","video","body"].forEach(function (id) { $(id).addEventListener("input", preview); });
   preview();
 
   /* ---------- existing posts ---------- */
@@ -158,7 +166,7 @@
     });
   $("existing").addEventListener("change", function () {
     var p = posts.filter(function (x) { return x.slug === $("existing").value; })[0]; if (!p) return;
-    ["title","description","category","date","video","videoTitle","imageAlt","keywords","body"].forEach(function (k) { $(k).value = p[k] || ""; });
+    ["title","seoTitle","description","category","date","video","videoTitle","imageAlt","keywords","body"].forEach(function (k) { $(k).value = p[k] || ""; });
     $("date").value = p.date; coverBlob = null; preview();
   });
   $("reset").addEventListener("click", function () {
@@ -210,7 +218,7 @@
     var slug = existing ? existing.slug : B.slugify(title);
     if (!existing && posts.some(function (x) { return x.slug === slug; })) slug += "-" + val("date").slice(0, 4);
     var p = {
-      slug: slug, title: title, description: desc, category: val("category"), date: val("date"),
+      slug: slug, title: title, seoTitle: val("seoTitle"), description: desc, category: val("category"), date: val("date"),
       updated: existing ? today() : "", body: body, video: vid, videoTitle: val("videoTitle"),
       imageAlt: val("imageAlt"), keywords: val("keywords")
     };
