@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://librongkahel.online/</loc></url>
-  <url><loc>https://librongkahel.online/tour.html</loc></url>
-  <url><loc>https://librongkahel.online/privacy.html</loc></url>
+  <url><loc>https://librongkahel.online/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://librongkahel.online/tour.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://librongkahel.online/blog/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://librongkahel.online/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://librongkahel.online/blog/bir-form-2307-what-it-is-and-how-to-record-it.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://librongkahel.online/blog/how-to-record-a-sale-paid-in-full-partial-or-on-credit.html</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Kahel Blog</title>
+    <link>https://librongkahel.online/blog/</link>
+    <description>Plain-language guides to bookkeeping, payroll and BIR compliance for Philippine small businesses, with Kahel video tutorials.</description>
+    <language>en-PH</language>
+    <item>
+      <title>BIR Form 2307: what it is and how to record it in your books</title>
+      <link>https://librongkahel.online/blog/bir-form-2307-what-it-is-and-how-to-record-it.html</link>
+      <guid>https://librongkahel.online/blog/bir-form-2307-what-it-is-and-how-to-record-it.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Your customer withheld tax and gave you a 2307. Learn what the certificate means, how it reduces your income tax, and how to record the sale.</description>
+    </item>
+    <item>
+      <title>How to record a sale: paid in full, partly paid or on credit</title>
+      <link>https://librongkahel.online/blog/how-to-record-a-sale-paid-in-full-partial-or-on-credit.html</link>
+      <guid>https://librongkahel.online/blog/how-to-record-a-sale-paid-in-full-partial-or-on-credit.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>See how one sale becomes a balanced journal entry in each case: full payment, a down payment, or unpaid on credit. Plain examples in pesos.</description>
+    </item>
+  </channel>
+</rss>
