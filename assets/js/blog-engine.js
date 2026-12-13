@@ -254,7 +254,7 @@
     }
     const share = encodeURIComponent(url);
     return head({
-      title: `${p.title} | ${SITE.blogName}`,
+      title: p.seoTitle ? `${p.seoTitle} | ${SITE.name}` : `${p.title} | ${SITE.blogName}`,
       ogTitle: p.title,
       description: p.description,
       url, image: img, ogType: "article",
@@ -315,7 +315,7 @@ ${footer()}`;
     const url = SITE.domain + "/blog/";
     const cats = CATEGORIES.filter(c => list.some(p => p.category === c));
     return head({
-      title: `${SITE.blogName}: BIR, bookkeeping and payroll guides for PH small businesses`,
+      title: `BIR, Bookkeeping and Payroll Guides | ${SITE.blogName}`,
       description: SITE.blogDescription,
       url, image: abs(SITE.defaultImage),
       jsonld: {
