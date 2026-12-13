@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Write a post | Kahel Blog (private)</title>
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+  .writer { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+  .writer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .writer-grid { grid-template-columns: 1fr; } }
+  .writer label { display: block; font-weight: 700; margin: 18px 0 6px; }
+  .writer .hint { font-size: var(--fs-sm); color: var(--ink-soft); margin: 0 0 6px; font-weight: 400; }
+  .writer input[type=text], .writer input[type=date], .writer select, .writer textarea {
+    width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color: var(--ink);
+  }
+  .writer textarea { min-height: 320px; line-height: 1.55; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+  .writer .count { font-size: var(--fs-sm); color: var(--ink-soft); text-align: right; }
+  .writer .count.bad { color: var(--due); font-weight: 700; }
+  .writer .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .writer .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .preview { border: 1px solid var(--rule); border-radius: 12px; padding: 20px; background: #fff; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+  .preview h2 { margin-top: 0; }
+  .status { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: var(--mist); }
+  .status.ok { background: #E7F4EE; color: var(--balanced); }
+  .status.err { background: #FDECEA; color: var(--due); }
+  .cheat { font-size: var(--fs-sm); background: var(--mist); border-radius: 8px; padding: 12px 14px; }
+  .cheat code { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main class="writer">
+  <h1>Write a post</h1>
+  <p>Private page for the Kahel owner. It is not linked anywhere and search engines are told to skip it. Fill in the form, press <strong>Build my files</strong>, then upload the files it gives you to GitHub.</p>
+
+  <div class="status" id="loaded">Loading your existing posts...</div>
+
+  <div class="writer-grid">
+    <form id="f" autocomplete="off">
+      <label for="existing">Edit an existing post (optional)</label>
+      <select id="existing"><option value="">Start a new post</option></select>
+
+      <label for="title">Title</label>
+      <p class="hint">Put the main search words first, for example “BIR Form 2307: what it is and how to record it”.</p>
+      <input type="text" id="title" maxlength="110">
+      <div class="count" id="c-title"></div>
+
+      <label for="description">Description (shows in Google and on Facebook)</label>
+      <p class="hint">One or two sentences. Aim for 120 to 160 characters.</p>
+      <textarea id="description" style="min-height:80px;font-family:inherit;font-size:inherit" maxlength="200"></textarea>
+      <div class="count" id="c-desc"></div>
+
+      <div class="row">
+        <div>
+          <label for="category">Category</label>
+          <select id="category"></select>
+        </div>
+        <div>
+          <label for="date">Publish date</label>
+          <input type="date" id="date">
+        </div>
+      </div>
+
+      <label for="video">YouTube link (optional)</label>
+      <p class="hint">Paste the link from your channel. The video plays inside the article.</p>
+      <input type="text" id="video" placeholder="https://www.youtube.com/watch?v=...">
+      <label for="videoTitle">Video title (optional)</label>
+      <input type="text" id="videoTitle">
+
+      <label for="imageFile">Cover image (optional)</label>
+      <p class="hint">Any photo or screenshot. It is cropped to 1200 × 630, the size Facebook likes. If you skip it and add a YouTube link, the video thumbnail is used.</p>
+      <input type="file" id="imageFile" accept="image/*">
+      <label for="imageAlt">Describe the cover image (optional)</label>
+      <input type="text" id="imageAlt">
+
+      <label for="keywords">Search keywords (optional, comma separated)</label>
+      <input type="text" id="keywords" placeholder="BIR 2307, creditable withholding tax">
+
+      <label for="body">Article</label>
+      <details class="cheat"><summary>How to format (tap to open)</summary>
+<code>## Big heading
+### Smaller heading
+- bullet point
+1. numbered step
+**bold text**
+[link words](https://librongkahel.online/tour.html)
+&gt; a highlighted tip
+*italic text*
+[video](https://youtu.be/VIDEO_ID)   ← puts a video right here</code></details>
+      <textarea id="body" placeholder="Write here. Leave a blank line between paragraphs."></textarea>
+      <div class="count" id="c-body"></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn--primary" id="build">Build my files</button>
+        <button type="button" class="btn btn--secondary" id="reset">Clear form</button>
+      </div>
+      <div class="status" id="result" hidden></div>
+    </form>
+
+    <aside class="preview" aria-label="Preview">
+      <p class="post-meta" id="p-meta"></p>
+      <h2 id="p-title">Your title shows here</h2>
+      <p class="post-lede" id="p-desc"></p>
+      <div class="post-body" id="p-body"></div>
+    </aside>
+  </div>
+</main>
+
+<script src="../assets/js/blog-engine.js"></script>
+<script>
+(function () {
+  var B = window.KahelBlog, $ = function (id) { return document.getElementById(id); };
+  var posts = [];
+  var coverBlob = null;
+
+  /* ---------- fields ---------- */
+  B.CATEGORIES.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; $("category").appendChild(o); });
+  function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  $("date").value = today();
+
+  function val(id) { return $(id).value.trim(); }
+  function counters() {
+    var t = val("title").length, d = val("description").length, w = (val("body").match(/\S+/g) || []).length;
+    $("c-title").textContent = t + " characters (under 60 is best)"; $("c-title").className = "count" + (t > 70 ? " bad" : "");
+    $("c-desc").textContent = d + " characters (120 to 160 is best)"; $("c-desc").className = "count" + (d > 160 ? " bad" : "");
+    $("c-body").textContent = w + " words" + (w < 300 ? " (Google prefers 600 or more for guides)" : "");
+  }
+  function preview() {
+    counters();
+    $("p-title").textContent = val("title") || "Your title shows here";
+    $("p-desc").textContent = val("description");
+    $("p-meta").textContent = val("category") + " · " + val("date");
+    $("p-body").innerHTML = B.md($("body").value);
+  }
+  ["title","description","category","date","video","body"].forEach(function (id) { $(id).addEventListener("input", preview); });
+  preview();
+
+  /* ---------- existing posts ---------- */
+  function fillList() {
+    var sel = $("existing"); while (sel.options.length > 1) sel.remove(1);
+    B.sortPosts(posts).forEach(function (p) { var o = document.createElement("option"); o.value = p.slug; o.textContent = p.title; sel.appendChild(o); });
+  }
+  function setPosts(list, msg) {
+    posts = list; fillList();
+    var s = $("loaded"); s.className = "status ok"; s.textContent = msg;
+  }
+  fetch("posts.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (j) { setPosts(j, "Loaded " + j.length + " existing post(s) from your website."); })
+    .catch(function () {
+      var s = $("loaded"); s.className = "status err";
+      s.innerHTML = "I could not load your existing posts automatically. Open this page from <strong>librongkahel.online/blog/write.html</strong>, or pick your posts.json file here: <input type=file id=pj accept=application/json>";
+      $("pj").addEventListener("change", function (e) {
+        var fr = new FileReader(); fr.onload = function () { try { var j = JSON.parse(fr.result); setPosts(j, "Loaded " + j.length + " existing post(s) from your file."); } catch (x) { alert("That file is not a valid posts.json"); } }; fr.readAsText(e.target.files[0]);
+      });
+    });
+  $("existing").addEventListener("change", function () {
+    var p = posts.filter(function (x) { return x.slug === $("existing").value; })[0]; if (!p) return;
+    ["title","description","category","date","video","videoTitle","imageAlt","keywords","body"].forEach(function (k) { $(k).value = p[k] || ""; });
+    $("date").value = p.date; coverBlob = null; preview();
+  });
+  $("reset").addEventListener("click", function () {
+    $("f").reset(); $("existing").value = ""; $("date").value = today(); coverBlob = null; $("result").hidden = true; preview();
+  });
+
+  /* ---------- cover image: crop to 1200x630 ---------- */
+  $("imageFile").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) { coverBlob = null; return; }
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+      var s = Math.max(W / img.width, H / img.height), w = img.width * s, h = img.height * s;
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+      c.toBlob(function (b) { coverBlob = b; URL.revokeObjectURL(url); }, "image/jpeg", 0.85);
+    };
+    img.src = url;
+  });
+
+  /* ---------- tiny zip writer (no compression) ---------- */
+  var T = (function () { var t = [], n, c, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc(u8) { var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function u16(n) { return [n & 255, (n >>> 8) & 255]; }
+  function u32(n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+  function zip(files) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = f.data, c = crc(data);
+      var hdr = new Uint8Array([0x50,0x4b,3,4, 20,0, 0,8, 0,0, 0,0, 0x21,0].concat(u32(c), u32(data.length), u32(data.length), u16(name.length), [0,0]));
+      parts.push(hdr, name, data);
+      central.push(new Uint8Array([0x50,0x4b,1,2, 20,0, 20,0, 0,8, 0,0, 0,0, 0x21,0].concat(u32(c), u32(data.length), u32(data.length), u16(name.length), [0,0, 0,0, 0,0, 0,0, 0,0,0,0], u32(offset))), name);
+      offset += hdr.length + name.length + data.length;
+    });
+    var cs = 0; central.forEach(function (p) { cs += p.length; });
+    var end = new Uint8Array([0x50,0x4b,5,6, 0,0, 0,0].concat(u16(files.length), u16(files.length), u32(cs), u32(offset), [0,0]));
+    return new Blob(parts.concat(central, [end]), { type: "application/zip" });
+  }
+
+  /* ---------- build ---------- */
+  function say(cls, html) { var r = $("result"); r.hidden = false; r.className = "status " + cls; r.innerHTML = html; }
+  $("build").addEventListener("click", function () {
+    var title = val("title"), desc = val("description"), body = $("body").value.trim();
+    if (!title) return say("err", "Please add a title.");
+    if (!desc) return say("err", "Please add a description. It is what people read in Google and Facebook.");
+    if ((body.match(/\S+/g) || []).length < 80) return say("err", "The article is very short. Please write at least a few paragraphs.");
+    var vid = val("video");
+    if (vid && !B.youTubeId(vid)) return say("err", "I could not read that YouTube link. Copy it again from the address bar or the Share button.");
+    var existing = posts.filter(function (x) { return x.slug === $("existing").value; })[0];
+    var slug = existing ? existing.slug : B.slugify(title);
+    if (!existing && posts.some(function (x) { return x.slug === slug; })) slug += "-" + val("date").slice(0, 4);
+    var p = {
+      slug: slug, title: title, description: desc, category: val("category"), date: val("date"),
+      updated: existing ? today() : "", body: body, video: vid, videoTitle: val("videoTitle"),
+      imageAlt: val("imageAlt"), keywords: val("keywords")
+    };
+    if (coverBlob) p.image = "/assets/img/blog/" + slug + ".jpg";
+    else if (existing && existing.image) p.image = existing.image;
+    var list = posts.filter(function (x) { return x.slug !== slug; }); list.push(p);
+    var enc = new TextEncoder();
+    function add(name, text) { return { name: name, data: enc.encode(text) }; }
+    var files = [
+      add("blog/" + slug + ".html", B.renderPost(p, list)),
+      add("blog/index.html", B.renderIndex(list)),
+      add("blog/posts.json", JSON.stringify(B.sortPosts(list), null, 2)),
+      add("blog/feed.xml", B.renderFeed(list)),
+      add("sitemap.xml", B.renderSitemap(list))
+    ];
+    function finish() {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(zip(files)); a.download = "kahel-post-" + slug + ".zip"; document.body.appendChild(a); a.click(); a.remove();
+      var link = B.postUrl(p);
+      say("ok", "<strong>Done.</strong> A file called <code>kahel-post-" + slug + ".zip</code> was downloaded. Unzip it, then upload the <code>blog</code> folder, <code>sitemap.xml</code>" + (coverBlob ? " and the <code>assets</code> folder" : "") + " to GitHub. After about a minute your article will be at <a href=\"" + link + "\">" + link + "</a>. Paste that link in your Facebook post.");
+      posts = list; fillList();
+    }
+    if (coverBlob) coverBlob.arrayBuffer().then(function (ab) { files.push({ name: "assets/img/blog/" + slug + ".jpg", data: new Uint8Array(ab) }); finish(); });
+    else finish();
+  });
+})();
+</script>
+</body>
+</html>
