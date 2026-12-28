@@ -1,7 +1,7 @@
 
 const KAHEL_CONFIG = {
-  // Your Tenant App link (the Google Apps Script URL that ends in /exec)
-  loginUrl: "https://script.google.com/macros/s/AKfycbwWvWQ45BJdoqR25eMPkfiiECeH3LpW-UPGIDGLG5npmIyczwxgN-pQl9UQf2m6YxH5/exec",
+  // Where Log in goes: the Kahel web app (sign-in by emailed code)
+  loginUrl: "https://app.librongkahel.online",
 
   // Your Telegram bot's username, without the @ (example: KahelBot)
   telegramBot: "kahel_app_bot",

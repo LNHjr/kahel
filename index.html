@@ -1,7 +1,7 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-PH">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kahel: bookkeeping, BIR compliance and Business Financial Organizer for PH small businesses</title>
   <meta name="description" content="Record sales, expenses and payroll once. Kahel keeps balanced books, tracks your BIR deadlines and prepares your 2550Q, 2316 and year-end statements. Access from ₱999.">
@@ -18,9 +18,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,391 +39,395 @@
     ]
   }
   </script>
+<style>
+:root{color-scheme:light;--k:#E8620F;--kd:#B54708;--kt:#FFF3EA;--ink:#0F1B2A;--soft:#4F5D6C;--mute:#7A8794;--rule:#E4E8EC;--mist:#F6F7F9;--ok:#1F7A58;--okt:#E8F4EE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.08;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:600 15px Geist,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn.p{background:var(--ink);color:#fff}
+.btn.p:hover{background:#22344A}
+.btn.o{background:var(--k);color:#fff}
+.btn.o:hover{background:var(--kd)}
+.btn.g{border-color:var(--rule);background:#fff}
+.btn.g:hover{border-color:var(--ink)}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.s{border-color:var(--rule)}
+nav .w{display:flex;align-items:center;gap:28px;height:68px}
+nav img{height:28px;width:auto;display:block}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;color:var(--soft)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+nav .r{margin-left:auto;display:flex;gap:10px;align-items:center}
+nav .r a.l{font-weight:500;font-size:15px;text-decoration:none;color:var(--soft);padding:0 8px}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:860px){nav ul,nav .r a.l{display:none}}
+/* hero */
+.hero{position:relative;padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px);overflow:hidden;isolation:isolate}
+.bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000 20%,transparent 75%);opacity:.7}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.b1{width:520px;height:520px;background:#FFD2B0;right:-120px;top:-80px;animation:drift 18s ease-in-out infinite alternate}
+.b2{width:380px;height:380px;background:#FFE7D6;right:280px;top:240px;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-60px,40px) scale(1.08)}}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:940px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--soft);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:5px 14px 5px 6px;margin-bottom:22px}
+.tag b{background:var(--kt);color:var(--kd);border-radius:999px;padding:1px 9px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(42px,5.8vw,72px);font-weight:700}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:46ch;margin:22px 0 30px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--soft)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{color:var(--ok)}
+/* product window */
+.win{background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:0 1px 2px rgba(15,27,42,.04),0 24px 60px -12px rgba(15,27,42,.18);overflow:hidden;position:relative}
+.wbar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--rule);background:var(--mist)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#D5DBE1}
+.wbar span{margin-left:10px;font-size:12px;color:var(--mute)}
+.wb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.wl{padding:18px;border-right:1px solid var(--rule)}
+.wr{padding:18px;background:linear-gradient(#fff,#FCFCFD)}
+@media(max-width:560px){.wb{grid-template-columns:minmax(0,1fr)}.wl{border-right:0;border-bottom:1px solid var(--rule)}}
+.lbl{font-size:11px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.fld{border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:14px;min-height:38px;margin-bottom:10px;position:relative}
+.fld.on{border-color:var(--k);box-shadow:0 0 0 3px var(--kt)}
+.caret::after{content:"";display:inline-block;width:1.5px;height:15px;background:var(--k);margin-left:1px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.segm{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:8px;overflow:hidden;font-size:12px;font-weight:600;margin-bottom:10px}
+.segm span{text-align:center;padding:7px 2px;border-left:1px solid var(--rule);transition:background .3s,color .3s}
+.segm span:first-child{border:0}
+.segm span.on{background:var(--ink);color:#fff}
+.vat{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding:4px 0}
+.vat b{color:var(--ink);font-weight:600}
+.je h4{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.jr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:13px;padding:8px 0;border-top:1px dashed var(--rule);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.jr.in{opacity:1;transform:none}
+.jr.c span:first-child{padding-left:16px;color:var(--soft)}
+.ok{display:inline-flex;align-items:center;gap:5px;background:var(--okt);color:var(--ok);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;opacity:0;transform:scale(.8);transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.6,1)}
+.ok.in{opacity:1;transform:none}
+.chipsx{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.fc{font-size:12px;font-weight:600;border:1px solid var(--rule);border-radius:6px;padding:3px 8px;color:var(--soft);transition:all .4s}
+.fc.hit{border-color:var(--k);color:var(--kd);background:var(--kt)}
+.float{position:absolute;right:-14px;bottom:-18px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 14px;box-shadow:0 14px 30px -10px rgba(15,27,42,.25);display:flex;gap:10px;align-items:center;font-size:13px;animation:bob 5s ease-in-out infinite}
+.float .d{width:36px;text-align:center;border-radius:6px;overflow:hidden;border:1px solid var(--rule);line-height:1.1}
+.float .d i{display:block;font-style:normal;font-size:9px;font-weight:700;background:var(--k);color:#fff;padding:1px 0}
+.float .d b{display:block;font-size:15px;padding:2px 0}
+.float small{display:block;color:var(--mute)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.wrapwin{position:relative;margin-bottom:18px}
+@media(max-width:560px){.float{right:8px;bottom:-22px}}
+/* marquee */
+.mq{border-block:1px solid var(--rule);padding:18px 0;overflow:hidden;background:var(--mist)}
+.mq p{text-align:center;font-size:14px;color:var(--mute);margin:0 0 12px}
+.track{display:flex;gap:14px;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+.track span{font-size:14px;font-weight:600;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:6px 14px;white-space:nowrap}
+.track span em{font-style:normal;color:var(--mute);font-weight:500;margin-left:6px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(64px,9vw,120px) 0}
+.sh{max-width:640px;margin-bottom:48px}
+.sh .k{font-size:14px;font-weight:600;color:var(--kd);margin-bottom:12px}
+.sh h2{font-size:clamp(32px,4vw,48px)}
+.sh p{font-size:18px;color:var(--soft);margin-top:14px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{border:1px solid var(--rule);border-radius:16px;padding:24px;background:#fff;transition:border-color .25s,box-shadow .25s}
+.st:hover{border-color:#F1C7A8;box-shadow:0 18px 40px -20px rgba(232,98,15,.35)}
+.vis{height:150px;border-radius:10px;background:var(--mist);margin-bottom:22px;position:relative;overflow:hidden;display:grid;place-items:center}
+.st h3{font-size:21px;margin-bottom:8px}
+.st p{color:var(--soft);margin:0}
+/* step visuals */
+.rcpt{width:120px;background:#fff;border-radius:6px;padding:10px;box-shadow:0 6px 16px rgba(15,27,42,.1);font-size:10px;color:var(--soft);animation:snap 4s ease-in-out infinite}
+.rcpt i{display:block;height:5px;background:var(--rule);border-radius:3px;margin:5px 0}
+.rcpt b{display:flex;justify-content:space-between;color:var(--ink);font-size:11px;margin-top:6px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash 4s infinite}
+@keyframes snap{0%,30%{transform:rotate(-6deg) translateY(10px)}45%,100%{transform:none}}
+@keyframes flash{38%{opacity:0}42%{opacity:.85}50%{opacity:0}}
+.bal{display:grid;gap:6px;width:72%}
+.bal div{display:grid;grid-template-columns:1fr auto;font-size:12px;background:#fff;border-radius:6px;padding:6px 10px;animation:slide 4s infinite;opacity:0}
+.bal div:nth-child(2){animation-delay:.3s}.bal div:nth-child(3){animation-delay:.6s}
+@keyframes slide{0%{opacity:0;transform:translateX(-10px)}15%,85%{opacity:1;transform:none}100%{opacity:0}}
+.bell{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:10px 14px;box-shadow:0 6px 16px rgba(15,27,42,.1);font-size:13px;animation:drop 4s ease-in-out infinite}
+.bell svg{color:var(--k);animation:ring 4s infinite;transform-origin:50% 0}
+@keyframes drop{0%,10%{transform:translateY(-70px);opacity:0}25%,85%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes ring{25%,35%{transform:rotate(14deg)}30%{transform:rotate(-14deg)}}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:34px}
+.tl::before,.tl .fill{content:"";position:absolute;top:8px;left:0;height:2px;background:var(--rule);width:100%}
+.tl .fill{background:var(--k);width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.tl.in .fill{width:100%}
+.tl .dot{position:absolute;top:-30px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--k)}
+.tl>div:not(.fill){position:relative}
+.tl h3{font-size:19px;margin-bottom:6px}
+.tl p{color:var(--soft);font-size:15px;margin-bottom:10px}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.fl span{font-size:12px;font-weight:600;background:var(--mist);border-radius:6px;padding:2px 8px}
+@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr);padding:0 0 0 30px}.tl::before,.tl .fill{top:0;left:7px;width:2px;height:100%}.tl .fill{height:0;width:2px;transition:height 1.6s}.tl.in .fill{width:2px;height:100%}.tl .dot{left:-30px;top:2px}}
+/* audience */
+.aud{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+@media(max-width:900px){.aud{grid-template-columns:minmax(0,1fr)}}
+.aud h2{font-size:clamp(30px,3.6vw,44px)}
+.aud p.s{color:#B5C1CD;font-size:17px;margin:14px 0 22px}
+.tg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:10px;padding:4px}
+.tg button{border:0;background:none;color:#B5C1CD;font:600 14px Geist;padding:0 16px;min-height:40px;border-radius:7px;cursor:pointer}
+.tg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border-radius:14px;overflow:hidden}
+@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat div{background:var(--ink);padding:18px}
+.feat h3{font-size:16px;letter-spacing:-.01em;margin-bottom:6px}
+.feat p{color:#B5C1CD;font-size:14px;margin:0}
+.feat.sw div{animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1020px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+.pc{border:1px solid var(--rule);border-radius:16px;padding:24px;display:flex;flex-direction:column;background:#fff;position:relative}
+.pc.best{border-color:var(--k);box-shadow:0 20px 44px -22px rgba(232,98,15,.5)}
+.pc.best::before{content:"Owner plus one";position:absolute;top:-12px;left:20px;background:var(--k);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.pc h3{font-size:18px}
+.pc .a{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:12px 0 2px}
+.pc .a small{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
+.pc .n{color:var(--soft);font-size:14px;margin-bottom:18px}
+.pc ul{list-style:none;padding:0;margin:0 0 22px;font-size:14px}
+.pc li{display:flex;gap:8px;padding:5px 0}
+.pc li svg{flex:none;color:var(--ok);margin-top:4px}
+.pc .btn{margin-top:auto}
+.life{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:15px;color:var(--soft)}
+.life b{color:var(--kd);background:var(--kt);border-radius:999px;padding:2px 12px;font-size:13px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--rule);position:relative;transition:transform .25s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
+details[open] summary i::after{transform:translate(-50%,-50%)}
+details p{color:var(--soft);max-width:62ch;margin:0 0 18px}
+/* cta */
+.cta{position:relative;overflow:hidden;border-radius:24px;padding:clamp(36px,6vw,72px);background:var(--k);color:#fff;text-align:center;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,#E8620F,#F08A3A,#D4520A,#E8620F);animation:spin 16s linear infinite;opacity:.9}
+@keyframes spin{to{transform:rotate(1turn)}}
+.cta h2{font-size:clamp(32px,4.6vw,56px);max-width:18ch;margin:0 auto}
+.cta p{font-size:18px;color:#FFE9DA;margin:16px 0 28px}
+.cta .btn.p:hover{background:#000}
+.cta .btn.g{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+footer{border-top:1px solid var(--rule);padding:36px 0 110px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
+footer img{height:24px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 14px 34px -10px rgba(15,27,42,.5);transform:translateY(130%);transition:transform .35s}
+.bar.in{transform:none}
+.bar span{font-size:13px;line-height:1.3;color:#B5C1CD}.bar b{display:block;color:#fff;font-size:15px}
+.bar .btn{margin-left:auto;min-height:44px}
+@media(max-width:860px){.bar{display:flex}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.jr,.ok{opacity:1;transform:none}.track{transform:none}}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.offer{margin:4px 0 16px;padding:10px 12px;background:var(--kt);border-radius:10px}
+.offer-title{margin:0 0 7px;font-size:12px;font-weight:600;color:var(--kd);line-height:1.35}
+.meter{height:6px;background:#fff;border-radius:999px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--k);border-radius:999px}
+.offer-count{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--soft)}
+.term{font-size:13px;color:var(--mute);margin-bottom:12px}
+.term s{margin-right:4px}
+.term [data-term]{color:var(--kd);font-weight:600}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.go{grid-template-columns:minmax(0,1fr)}}
+.go>div{border:1px solid var(--rule);border-radius:16px;padding:24px;background:#fff}
+.go .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--kt);color:var(--kd);font-weight:700;margin-bottom:14px}
+.go h3{font-size:19px;margin-bottom:6px}.go p{color:var(--soft);margin:0}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px;width:100%}
+@media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fgrid h2{font-size:14px;letter-spacing:0;color:var(--ink);margin-bottom:10px}
+.fgrid ul{list-style:none;padding:0;margin:0}.fgrid li{padding:4px 0}
+.fgrid a{text-decoration:none}.fgrid a:hover{color:var(--ink)}
+.fbase{width:100%;border-top:1px solid var(--rule);padding-top:18px;margin-top:8px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="wordmark" href="index.html" aria-label="Kahel home"><img class="logo" src="assets/img/logo.png" alt="Kahel" width="102" height="36" onerror="this.replaceWith('Kahel')"></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="index.html#features">Features</a>
-      <a href="blog/index.html">Blog</a>
-      <a href="index.html#faq">FAQs</a>
-      <a class="btn btn--secondary" href="#" data-signin>Login</a>
-    </nav>
-  </div>
-</header>
+<nav id="nav" aria-label="Main"><div class="w">
+ <a href="index.html" aria-label="Kahel home"><img src="assets/img/logo.png" alt="Kahel" width="79" height="28"></a>
+ <ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="#faq">FAQs</a></li></ul>
+ <div class="r"><a class="l" href="#" data-signin>Log in</a><a class="btn p" href="#" data-getaccess>Get access</a></div>
+</div></nav>
 
 <main id="main">
-
-  <!-- Hero: a document becomes a balanced entry -->
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Your books balanced. Your BIR deadlines in view.</h1>
-        <p class="hero-lede">Kahel is bookkeeping, BIR compliance and Business Financial Organizer for Philippine small businesses. Record a sale once and Kahel posts the journal entry, splits the 12% VAT and keeps your 2550Q figures ready.</p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="#" data-getaccess>Get access</a>
-          <a class="btn btn--secondary" href="tour.html">Take the product tour</a>
-        </div>
-        <p class="hero-note">Access from ₱999. Sign in with a code sent to your email, so there's no password to forget.</p>
-      </div>
-
-      <figure class="entry-demo" aria-label="Example: a VAT sale of ₱11,200 recorded as a balanced journal entry">
-        <div class="doc">
-          <p class="doc-title">Sale to Dela Cruz Trading</p>
-          <p class="doc-meta">Sales invoice no. 0142, VAT sale, customer TIN on file</p>
-          <dl class="doc-rows num">
-            <dt>Bookkeeping services</dt><dd>₱10,000.00</dd>
-            <dt>12% VAT</dt><dd>₱1,200.00</dd>
-            <dt class="doc-total">Total</dt><dd class="doc-total">₱11,200.00</dd>
-          </dl>
-        </div>
-        <table class="ledger num">
-          <caption>Sales Journal Entry</caption>
-          <thead><tr><th scope="col">Account</th><th scope="col" class="amt">Debit</th><th scope="col" class="amt">Credit</th></tr></thead>
-          <tbody>
-            <tr class="line"><td>Cash in bank</td><td class="amt">11,200.00</td><td class="amt"></td></tr>
-            <tr class="line"><td class="cr-acct">Sales revenue</td><td class="amt"></td><td class="amt">10,000.00</td></tr>
-            <tr class="line"><td class="cr-acct">Output VAT payable</td><td class="amt"></td><td class="amt">1,200.00</td></tr>
-          </tbody>
-          <tfoot><tr><td>Total</td><td class="amt">11,200.00</td><td class="amt">11,200.00</td></tr></tfoot>
-        </table>
-        <div class="entry-foot">
-          <span class="balanced">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Balanced
-          </span>
-          <ul class="chips" aria-label="Where this sale shows up">
-            <li><span class="chip chip--lit">2550Q</span></li>
-            <li><span class="chip">Summary List of Sales</span></li>
-          </ul>
-        </div>
-      </figure>
+<header class="hero" id="top">
+ <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+ <div class="w">
+  <div>
+   <div class="tag"><b>New</b>Now a full web app, on phone or laptop</div>
+   <h1>Your books balanced. Your BIR deadlines in view.</h1>
+   <p class="lead">Kahel is bookkeeping for Philippine small businesses. Record a sale or expense in plain words and Kahel writes the journal entry, tracks VAT and withholding, and gets your figures ready before each deadline.</p>
+   <div class="row"><a class="btn o" href="#" data-getaccess>Get access from ₱999 a year <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn g" href="tour.html">Take the product tour</a></div>
+   <div class="trust">
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Sign in with an email code</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Nightly backups</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Every entry balanced</span>
+   </div>
+  </div>
+  <div class="wrapwin">
+   <div class="win" aria-label="Kahel recording a sale, shown as an animation">
+    <div class="wbar"><i></i><i></i><i></i><span>app.librongkahel.online · Record a sale</span></div>
+    <div class="wb">
+     <div class="wl">
+      <div class="lbl">Customer</div><div class="fld" id="f1"><span id="t1"></span></div>
+      <div class="lbl">How were you paid?</div><div class="segm" id="seg"><span>Paid in full</span><span>Part paid</span><span>On account</span></div>
+      <div class="lbl">Amount before VAT</div><div class="fld num" id="f2"><span id="t2"></span></div>
+      <div class="vat"><span>12% VAT</span><b class="num" id="v1">₱0.00</b></div>
+      <div class="vat"><span>Total</span><b class="num" id="v2">₱0.00</b></div>
+     </div>
+     <div class="wr je">
+      <h4>Journal entry <span class="ok" id="ok">✓ Balanced</span></h4>
+      <div class="jr num" id="j1"><span>Accounts receivable</span><span>₱11,200.00</span></div>
+      <div class="jr c num" id="j2"><span>Sales</span><span>₱10,000.00</span></div>
+      <div class="jr c num" id="j3"><span>Output VAT</span><span>₱1,200.00</span></div>
+      <div class="chipsx"><span class="fc" id="c1">2550Q</span><span class="fc" id="c2">Summary List of Sales</span><span class="fc" id="c3">General ledger</span></div>
+     </div>
     </div>
-  </section>
+   </div>
+   <div class="float"><div class="d"><i>JAN</i><b class="num">25</b></div><div><b>2550Q is ready</b><small>Sample deadline reminder</small></div></div>
+  </div>
+ </div>
+</header>
 
-  <!-- The year's rhythm: a real sequence -->
-  <section class="section section--mist" aria-labelledby="rhythm-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="rhythm-title">One place for your whole tax year</h2>
-        <p>Kahel follows the way a Philippine business actually runs, from today's receipts to April's annual return. The Filing Calendar uses your own fiscal year.</p>
-      </div>
-      <ol class="rhythm">
-        <li>
-          <h3>Every day</h3>
-          <ul>
-            <li>Record sales and expenses, cash or on account</li>
-            <li>Collect from customers, pay suppliers</li>
-            <li>Track 2307s from customers until you receive them</li>
-          </ul>
-          <ul class="chips"><li><span class="chip">2307</span></li></ul>
-        </li>
-        <li>
-          <h3>Every month</h3>
-          <ul>
-            <li>Run payroll with SSS, PhilHealth and Pag-IBIG</li>
-            <li>Keep mayor's permit and barangay clearance dates in view</li>
-            <li>Depreciation posts by itself</li>
-            <li>Reconcile the bank, then lock the month</li>
-          </ul>
-          <ul class="chips"><li><span class="chip">1601-C</span></li><li><span class="chip">0619-E</span></li></ul>
-        </li>
-        <li>
-          <h3>Every quarter</h3>
-          <ul>
-            <li>VAT return figures and summary lists</li>
-            <li>Expanded withholding with the QAP</li>
-            <li>Quarterly income tax estimate, less 2307 credits</li>
-          </ul>
-          <ul class="chips"><li><span class="chip">2550Q</span></li><li><span class="chip">1601-EQ</span></li><li><span class="chip">1701Q / 1702Q</span></li></ul>
-        </li>
-        <li>
-          <h3>Year-end</h3>
-          <ul>
-            <li>13th month pay and the year-end tax adjustment</li>
-            <li>2316s and the alphalist for your employees</li>
-            <li>Financial statements ready for your CPA</li>
-          </ul>
-          <ul class="chips"><li><span class="chip">2316</span></li><li><span class="chip">1604-C</span></li><li><span class="chip">1701 / 1702</span></li></ul>
-        </li>
-      </ol>
-    </div>
-  </section>
+<div class="mq" aria-label="BIR forms Kahel prepares figures for">
+ <p>Figures ready for the forms you file</p>
+ <div class="track" id="track"></div>
+</div>
 
-  <!-- Features with audience switch -->
-  <section class="section" id="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="features-title">What you can do in Kahel</h2>
-        <p>Read it the way that suits you: the plain version for business owners, or the detail your accountant will ask about.</p>
-      </div>
-      <div class="switch" role="group" aria-label="Show details for" data-switch="feature-list">
-        <button type="button" value="owner" aria-pressed="true">For business owners</button>
-        <button type="button" value="cpa" aria-pressed="false">For accountants</button>
-      </div>
+<section id="how"><div class="w">
+ <div class="sh rv"><div class="k">How it works</div><h2>Three steps. No accounting degree needed.</h2><p>You record what happened. Kahel does the debits, credits and tax math, and tells you when something is due.</p></div>
+ <div class="steps">
+  <div class="st rv"><div class="vis"><div class="rcpt"><div>OFFICIAL RECEIPT</div><i></i><i style="width:70%"></i><i style="width:85%"></i><b><span>Total</span><span>₱2,350</span></b></div><div class="flash"></div></div><h3>Record it</h3><p>Add a sale or expense in plain words. Snap the receipt and it stays with the entry.</p></div>
+  <div class="st rv"><div class="vis"><div class="bal"><div><span>Cash</span><b>2,350</b></div><div style="padding-left:20px"><span>Sales</span><b>2,098</b></div><div style="padding-left:20px"><span>Output VAT</span><b>252</b></div></div></div><h3>Kahel balances it</h3><p>The journal entry, VAT and withholding are worked out for you, and every entry balances before it posts.</p></div>
+  <div class="st rv"><div class="vis"><div class="bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg><div><b>1601-C due Jan 15</b><br><span style="color:var(--mute)">Figures are ready</span></div></div></div><h3>You file on time</h3><p>Email reminders come before each deadline. You or your accountant file, then mark it filed.</p></div>
+ </div>
+</div></section>
 
-      <div class="features" id="feature-list" data-audience="owner">
-        <div class="feature">
-          <h3>Record sales and expenses</h3>
-          <p class="for-owner">Type in a sale or a bill once. Kahel works out the VAT, keeps track of who owes you and whom you owe, and every report updates.</p>
-          <p class="for-cpa">Compound lines with a VAT split per line, withholding received and deducted, multi-invoice settlements, and a customer and supplier directory with TINs for the BIR lists. Every document posts a balanced double-entry journal entry.</p>
-        </div>
-        <div class="feature">
-          <h3>Run payroll</h3>
-          <p class="for-owner">Pay your team monthly or twice a month with SSS, PhilHealth, Pag-IBIG and withholding tax already computed, plus payslips and 13th month pay.</p>
-          <p class="for-cpa">Enrolment switches for employees not yet registered, payroll history per employee, 13th month with partial payments, year-end annualization (refund or collect), 2316 worksheets and the 1604-C alphalist CSV.</p>
-        </div>
-        <div class="feature">
-          <h3>Stay ahead of the BIR</h3>
-          <p class="for-owner">See what's due and when. Mark a return as filed with the payment details, and Kahel records the payment in your books.</p>
-          <p class="for-cpa">Fiscal-year-aware BIR, SEC and statutory calendar; income tax estimates (graduated, 8%, RCIT/MCIT); 2307 tracking where only received certificates count as credits; BIR working papers #10 to #18 in CSV, XLSX and print.</p>
-          <ul class="chips"><li><span class="chip">2550Q</span></li><li><span class="chip">1601-C</span></li><li><span class="chip">0619-E</span></li><li><span class="chip">1601-EQ</span></li><li><span class="chip">2316</span></li></ul>
-        </div>
-        <div class="feature">
-          <h3>Year-end financial statements</h3>
-          <p class="for-owner">Get a complete financial statements package to print, sign and give to your CPA, with last year's figures side by side.</p>
-          <p class="for-cpa">Cover, SMR, four statements with prior-year comparatives, eight notes following PFRS for Small Entities and a tax note. Five automatic checks before it builds; export to PDF or a Google Doc shared with you.</p>
-        </div>
-        <div class="feature">
-          <h3>Reports that add up</h3>
-          <p class="for-owner">Your profit, what you own and owe, and where your cash went, any month you choose. Switch on plain language and the menu asks everyday questions like "Did I make money?" and "Who owes me?"</p>
-          <p class="for-cpa">General ledger, trial balance, P&amp;L, balance sheet, cash flow, changes in equity and ratios, all computed from journal lines. Philippine chart of accounts with BIR and RCA codes; fixed assets, periodic inventory and bank reconciliation.</p>
-        </div>
-        <div class="feature">
-          <h3>Books your accountant can read</h3>
-          <p class="for-owner">See money in and money out month by month, with a profit and loss for every quarter. Your accountant gets the same books you do.</p>
-          <p class="for-cpa">General Journal, Cash Receipts Journal and Cash Disbursements Journal with opening and closing cash that agrees to the ledger; quarterly P&amp;L (Q1 to Q4 and full year, following the fiscal year) with the inventory-based cost of goods sold. Export to Excel, CSV or print.</p>
-        </div>
-        <div class="feature">
-          <h3>A copy of your books in your own Google Drive</h3>
-          <p class="for-owner">Share a Drive folder with Kahel once. Your books are saved there on a button, and again every night.</p>
-          <p class="for-cpa">One Google Sheet per business with the journals, ledger, trial balance, chart of accounts, sales, expenses, receivables and payables. Each save replaces the same file, so the link never changes and Drive keeps the version history. Values only, no formulas or code.</p>
-        </div>
-        <div class="feature">
-          <h3>Work as a team, safely</h3>
-          <p class="for-owner">Invite your bookkeeper, your accountant or a staff member. Big amounts, payroll and corrections can wait for your approval before they post.</p>
-          <p class="for-cpa">Owner, Accountant, Bookkeeper, Viewer and Client roles. A Client (the business's own staff) records sales, expenses and payroll but cannot open journals, ledgers or reports, and sees a dashboard without peso figures. Approval workflows; voids only in open months with no filed return, otherwise a dated reversal; month-end period close; an audit log of every action.</p>
-        </div>
-      </div>
-      <p class="tour-link"><a href="tour.html">See every screen in the product tour</a></p>
-    </div>
-  </section>
+<section style="padding-top:0"><div class="w">
+ <div class="sh rv"><div class="k">The tax year</div><h2>The whole year, handled in rhythm.</h2></div>
+ <div class="tl rv" id="tl"><div class="fill"></div>
+  <div><span class="dot"></span><h3>Every day</h3><p>Sales, expenses, payments and receipts, each one balanced.</p><div class="fl"><span>Sales</span><span>Expenses</span><span>2307</span></div></div>
+  <div><span class="dot"></span><h3>Every month</h3><p>Payroll, withholding and the bank reconciliation, then close the month.</p><div class="fl"><span>1601-C</span><span>0619-E</span></div></div>
+  <div><span class="dot"></span><h3>Every quarter</h3><p>VAT, expanded withholding and quarterly income tax figures.</p><div class="fl"><span>2550Q</span><span>1601-EQ</span><span>1701Q</span></div></div>
+  <div><span class="dot"></span><h3>Year-end</h3><p>Annual returns, 2316s, alphalist and financial statements with notes.</p><div class="fl"><span>1604-C</span><span>1701</span><span>1702</span></div></div>
+ </div>
+</div></section>
 
-  <!-- Pricing -->
-  <section class="section section--mist" id="pricing" aria-labelledby="pricing-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="pricing-title">Simple pricing</h2>
-        <p>Access differ by how many people sign in and how many employees you pay. Limited offer: the first 20 clients on each plan get lifetime access instead of an annual plan.</p>
-      </div>
-      <div class="plans">
-        <div class="plan" data-plan-card="starter">
-          <h3>Starter</h3>
-          <p class="price">₱999 <small><s data-annual>annual plan</s> <span data-term>lifetime access</span></small></p>
-          <div class="offer" data-offer>
-            <p class="offer-title">Limited offer: lifetime access for the first <span data-total>20</span> clients</p>
-            <div class="meter" role="progressbar" aria-label="Starter lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="8" data-meter><span style="width:40%"></span></div>
-            <p class="offer-count num" data-offer-count>8 of 20 claimed, 12 left</p>
-          </div>
-          <ul class="limits"><li><span>Users</span><span>1</span></li><li><span>Employees on payroll</span><span>5</span></li></ul>
-          <a class="btn btn--primary" href="#" data-getaccess data-plan="starter">Get access</a>
-        </div>
-        <div class="plan" data-plan-card="duo">
-          <h3>Duo</h3>
-          <p class="price">₱1,499 <small><s data-annual>annual plan</s> <span data-term>lifetime access</span></small></p>
-          <div class="offer" data-offer>
-            <p class="offer-title">Limited offer: lifetime access for the first <span data-total>20</span> clients</p>
-            <div class="meter" role="progressbar" aria-label="Duo lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="15" data-meter><span style="width:75%"></span></div>
-            <p class="offer-count num" data-offer-count>15 of 20 claimed, 5 left</p>
-          </div>
-          <ul class="limits"><li><span>Users</span><span>2</span></li><li><span>Employees on payroll</span><span>20</span></li></ul>
-          <a class="btn btn--primary" href="#" data-getaccess data-plan="duo">Get access</a>
-        </div>
-        <div class="plan" data-plan-card="pro">
-          <h3>Pro</h3>
-          <p class="price">₱3,999 <small><s data-annual>annual plan</s> <span data-term>lifetime access</span></small></p>
-          <div class="offer" data-offer>
-            <p class="offer-title">Limited offer: lifetime access for the first <span data-total>20</span> clients</p>
-            <div class="meter" role="progressbar" aria-label="Pro lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="18" data-meter><span style="width:90%"></span></div>
-            <p class="offer-count num" data-offer-count>18 of 20 claimed, 2 left</p>
-          </div>
-          <ul class="limits"><li><span>Users</span><span>5</span></li><li><span>Employees on payroll</span><span>80</span></li></ul>
-          <a class="btn btn--primary" href="#" data-getaccess data-plan="pro">Get access</a>
-        </div>
-        <div class="plan">
-          <h3>Custom</h3>
-          <p class="price">Let's talk</p>
-          <ul class="limits"><li><span>Users</span><span>As agreed</span></li><li><span>Employees on payroll</span><span>As agreed</span></li></ul>
-          <a class="btn btn--secondary" href="#" data-getaccess data-plan="custom">Message us</a>
-        </div>
-      </div>
-      <ul class="includes">
-        <li>Sales, expenses, receivables and payables</li>
-        <li>Payroll, 13th month, 2316 and alphalist</li>
-        <li>BIR filing calendar and income tax estimates</li>
-        <li>Financial statements with PFRS for SE notes</li>
-        <li>Approvals, period close and audit log</li>
-      </ul>
-    </div>
-  </section>
+<section id="features" style="padding-top:0"><div class="w">
+ <div class="aud rv">
+  <div><h2>Built for owners. Ready for the accountant who checks them.</h2><p class="s">The same books, two views. Owners see plain words. Accountants get the forms, ledgers and working papers.</p>
+   <div class="tg" role="group" aria-label="Show features for"><button type="button" aria-pressed="true" data-a="o">For owners</button><button type="button" aria-pressed="false" data-a="a">For accountants</button></div></div>
+  <div class="feat" id="feat"></div>
+ </div>
+</div></section>
 
-  <!-- Data safety -->
-  <section class="section section--ink" aria-labelledby="data-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="data-title">Your books stay yours</h2>
-        <p>Kahel is built so that your financial records are kept apart and every change is on record.</p>
-      </div>
-      <div class="facts">
-        <div>
-          <h3>Your own Google Sheet</h3>
-          <p>Each business's books live in a separate Google Sheet, apart from every other customer. You can export everything at any time.</p>
-        </div>
-        <div>
-          <h3>No password to steal</h3>
-          <p>You sign in with a 6-digit code sent to your email. Each person gets a role, so a viewer can't change entries and a Client can't open your journals or reports.</p>
-        </div>
-        <div>
-          <h3>Support only with your say</h3>
-          <p>Our team can only see your screens in a read-only session of up to 4 hours. You get an email, payroll and employee data stay hidden, every screen viewed goes into your audit log, and you can end it at once.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="pricing" style="background:var(--mist)"><div class="w">
+ <div class="sh rv" style="margin-inline:auto;text-align:center"><div class="k">Pricing</div><h2>One yearly price. Every feature included.</h2><p>Plans differ only by how many people sign in and how many employees you pay.</p></div>
+ <div class="plans" id="plans">
+  <div class="pc rv" data-plan-card="starter"><h3>Starter</h3><div class="a num">₱999<small> / year</small></div><div class="term"><s data-annual>annual plan</s> <span data-term>or lifetime access</span></div>
+   <div class="offer" data-offer><p class="offer-title">Lifetime access for the first <span data-total>20</span> clients</p><div class="meter" role="progressbar" aria-label="Starter lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" data-meter><span style="width:0"></span></div><p class="offer-count num" data-offer-count></p></div>
+   <div class="n">For a solo owner</div><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>1 user</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Up to 5 employees on payroll</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Every feature included</li></ul><a class="btn g" href="#" data-getaccess data-plan="starter">Get access</a></div>
+  <div class="pc rv best" data-plan-card="duo"><h3>Duo</h3><div class="a num">₱1,499<small> / year</small></div><div class="term"><s data-annual>annual plan</s> <span data-term>or lifetime access</span></div>
+   <div class="offer" data-offer><p class="offer-title">Lifetime access for the first <span data-total>20</span> clients</p><div class="meter" role="progressbar" aria-label="Duo lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" data-meter><span style="width:0"></span></div><p class="offer-count num" data-offer-count></p></div>
+   <div class="n">Owner plus a bookkeeper or accountant</div><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>2 users</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Up to 20 employees on payroll</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Every feature included</li></ul><a class="btn o" href="#" data-getaccess data-plan="duo">Get access</a></div>
+  <div class="pc rv" data-plan-card="pro"><h3>Pro</h3><div class="a num">₱3,999<small> / year</small></div><div class="term"><s data-annual>annual plan</s> <span data-term>or lifetime access</span></div>
+   <div class="offer" data-offer><p class="offer-title">Lifetime access for the first <span data-total>20</span> clients</p><div class="meter" role="progressbar" aria-label="Pro lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" data-meter><span style="width:0"></span></div><p class="offer-count num" data-offer-count></p></div>
+   <div class="n">For a growing team</div><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>5 users</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Up to 80 employees on payroll</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Every feature included</li></ul><a class="btn g" href="#" data-getaccess data-plan="pro">Get access</a></div>
+  <div class="pc rv"><h3>Custom</h3><div class="a" style="font-size:32px">Let's talk</div><div class="n">For firms handling many clients</div><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Users as agreed</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Employees as agreed</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Every feature included</li></ul><a class="btn g" href="#" data-getaccess data-plan="custom">Message us</a></div>
+ </div>
+ <div class="life rv"><b>Limited</b>The first 20 clients on each plan get lifetime access for the same price.</div>
+</div></section>
 
-  <!-- Guides from the blog -->
-  <section class="section section--mist" id="guides" aria-labelledby="guides-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="guides-title">Guides for Philippine small businesses</h2>
-        <p>Plain-language answers to the bookkeeping and BIR questions owners ask us most. <a href="/blog/">See all guides on the Kahel Blog</a>.</p>
-      </div>
-      <div class="post-grid">
-        <article class="post-card">
-          <a class="post-card-link" href="/blog/which-bir-deadlines-apply-to-your-small-business.html">
-            <div class="post-card-body">
-              <p class="post-meta"><span class="chip">BIR &amp; tax</span></p>
-              <h3>Which BIR deadlines apply to your small business?</h3>
-              <p>The returns most small businesses file every month, quarter and year, based on how you are registered.</p>
-            </div>
-          </a>
-        </article>
-        <article class="post-card">
-          <a class="post-card-link" href="/blog/bir-form-2307-what-it-is-and-how-to-record-it.html">
-            <div class="post-card-body">
-              <p class="post-meta"><span class="chip">BIR &amp; tax</span></p>
-              <h3>BIR Form 2307: what it is and how to record it</h3>
-              <p>Why a customer paid you less than your invoice, and how to record and claim the tax they withheld.</p>
-            </div>
-          </a>
-        </article>
-        <article class="post-card">
-          <a class="post-card-link" href="/blog/bank-reconciliation-why-your-books-dont-match-your-bank.html">
-            <div class="post-card-body">
-              <p class="post-meta"><span class="chip">Bookkeeping basics</span></p>
-              <h3>Bank reconciliation: why your books don&#39;t match your bank</h3>
-              <p>Find the difference step by step, with a worked example in pesos, then close the month.</p>
-            </div>
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="get-access" style="padding-bottom:0"><div class="w">
+ <div class="sh rv"><div class="k">Get access</div><h2>Start in three steps.</h2><p>Everything happens in one Telegram chat with us, from payment details to questions.</p></div>
+ <div class="go">
+  <div class="rv"><span class="n">1</span><h3>Tap Get access</h3><p>The Kahel bot opens in Telegram and sends the payment details.</p></div>
+  <div class="rv"><span class="n">2</span><h3>Pay and send the screenshot</h3><p>GCash, Maya or bank transfer, with your business name and email.</p></div>
+  <div class="rv"><span class="n">3</span><h3>Check your email and log in</h3><p>We set up your Kahel account and email you. Then tap Log in on this website and sign in with the code we email you.</p></div>
+ </div>
+</div></section>
 
-  <!-- FAQ -->
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="section-head"><h2 id="faq-title">Questions business owners ask us</h2></div>
-      <div class="faq">
-        <details>
-          <summary>Do I need to know accounting to use Kahel?</summary>
-          <p>No. You record what happened (a sale, a bill, a payment) and Kahel makes the journal entries. Plain-language mode swaps terms like "accounts receivable" for "money you're owed". Your accountant can still see the full detail.</p>
-        </details>
-        <details>
-          <summary>Does Kahel file my returns with the BIR?</summary>
-          <p>Kahel prepares the figures, worksheets and lists and tells you when each return is due. You or your accountant still file and pay through the BIR's own channels, then mark the return as filed in Kahel.</p>
-        </details>
-        <details>
-          <summary>Can my accountant or bookkeeper use it with me?</summary>
-          <p>Yes. Invite them by email and choose their role: Accountant, Bookkeeper, Viewer, or Client for your own staff who record sales and expenses but should not see the books. Each person who signs in uses one user seat on your plan.</p>
-        </details>
-        <details>
-          <summary>Are Kahel's reports my official books of accounts?</summary>
-          <p>Kahel is the soft copy of your books, and its reports are working papers. The BIR still requires registered books of accounts (manual or loose-leaf, or a registered computerized system), and Kahel is not a BIR-accredited computerized accounting system. Your accountant or RDO can tell you what your business needs to register.</p>
-        </details>
-        <details>
-          <summary>We use a fiscal year, not January to December. Is that okay?</summary>
-          <p>Yes. Set your fiscal year during setup and the filing calendar, reports and financial statements follow it.</p>
-        </details>
-        <details>
-          <summary>We're a corporation, not a sole proprietor. Does Kahel fit?</summary>
-          <p>Kahel supports sole proprietorships, one-person corporations and corporations, VAT and non-VAT, service or retail and food. Income tax estimates cover graduated rates, the 8% option and corporate RCIT and MCIT.</p>
-        </details>
-        <details>
-          <summary>How do I get access and pay?</summary>
-          <p>Tap Get access and our Telegram bot sends the payment details right away. Pay by GCash, Maya or bank transfer, send the screenshot in the same chat, and we set up your account. You get an Acknowledgement Receipt by email, and annual access get a reminder before each renewal.</p>
-        </details>
-        <details>
-          <summary>What happens to my data if I stop subscribing?</summary>
-          <p>The business owner and the accountant can still sign in to a "Your data" screen during a retention period and download all your records. We email notices 30, 7 and 1 day before anything is deleted.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+<section id="faq"><div class="w faq">
+ <div class="rv"><div class="sh" style="margin:0"><div class="k">FAQs</div><h2>Questions owners ask before they start.</h2><p>Still unsure? Send us a message and we'll walk you through it.</p></div><a class="btn g" href="#" data-getaccess data-plan="custom" style="margin-top:22px">Message us on Telegram</a></div>
+ <div id="qa"></div>
+</div></section>
 
-  <!-- Get access -->
-  <section class="section section--ink cta-band" id="get-access" aria-labelledby="access-title">
-    <div class="wrap">
-      <h2 id="access-title">Get access in three steps</h2>
-      <p>Everything happens in one Telegram chat with us, from payment details to questions.</p>
-      <ol class="steps">
-        <li><strong>Tap Get access.</strong> The Kahel bot opens in Telegram and sends the payment details.</li>
-        <li><strong>Pay and send the screenshot.</strong> GCash, Maya or bank transfer, with your business name and email.</li>
-        <li><strong>Check your email and log in.</strong> We set up your Kahel account and email you. From then on, sign in any time with the Login button at the top of this website.</li>
-      </ol>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="#" data-getaccess>Get access</a>
-      </div>
-    </div>
-  </section>
+<section style="padding-top:0"><div class="w">
+ <div class="cta rv"><h2>Start the new quarter with your books in order.</h2><p>From ₱999 a year. Lifetime slots are limited.</p><div class="row" style="justify-content:center"><a class="btn p" href="#" data-getaccess>Get access</a><a class="btn g" href="tour.html">Take the product tour</a></div></div>
+</div></section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="wordmark" href="index.html" aria-label="Kahel home"><img class="logo" src="assets/img/logo.png" alt="Kahel" width="102" height="36" onerror="this.replaceWith('Kahel')"></a>
-        <p>Your business financial organizer: bookkeeping, payroll and BIR compliance for Philippine small businesses.</p>
-      </div>
-      <div>
-        <h2>Product</h2>
-        <ul>
-          <li><a href="index.html#features">Features</a></li>
-          <li><a href="index.html#pricing">Pricing</a></li>
-          <li><a href="tour.html">Product tour</a></li>
-          <li><a href="blog/index.html">Blog</a></li>
-          <li><a href="#" data-signin>Login</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="#" data-getaccess>Message us on Telegram</a></li>
-          <li><a href="#" data-email></a></li>
-          <li><a href="privacy.html">Privacy notice</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-base">© <span data-year>2026</span> Kahel. Made in the Philippines.</p>
-  </div>
-</footer>
+<footer><div class="w">
+ <div class="fgrid">
+  <div><a href="index.html" aria-label="Kahel home"><img src="assets/img/logo.png" alt="Kahel" width="68" height="24"></a><p style="margin-top:12px;max-width:36ch">Your business financial organizer: bookkeeping, payroll and BIR compliance for Philippine small businesses.</p></div>
+  <div><h2>Product</h2><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="tour.html">Product tour</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="#" data-signin>Log in</a></li></ul></div>
+  <div><h2>Contact</h2><ul><li><a href="#" data-getaccess>Message us on Telegram</a></li><li><a href="#" data-email></a></li><li><a href="privacy.html">Privacy notice</a></li></ul></div>
+ </div>
+ <p class="fbase">© <span data-year>2026</span> Kahel. Made in the Philippines.</p>
+</div></footer>
+<div class="bar" id="bar"><span><b>From ₱999 a year</b>Every feature included</span><a class="btn o" href="#" data-getaccess>Get access</a></div>
 
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const forms=[['2550Q','Quarterly VAT'],['1601-C','Compensation'],['0619-E','Expanded, monthly'],['1601-EQ','Expanded, quarterly'],['2307','Certificates'],['2316','Employee certificates'],['1604-C','Annual alphalist'],['1701Q','Quarterly income tax'],['1701','Annual, individuals'],['1702','Annual, corporations'],['SLSP','Sales and purchases list'],['QAP','Quarterly alphalist of payees']];
+const t=forms.map(f=>`<span>${f[0]}<em>${f[1]}</em></span>`).join('');$('#track').innerHTML=t+t;
+// hero loop
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function type(el,txt){for(const ch of txt){el.textContent+=ch;await sleep(55)}}
+async function loop(){
+ const t1=$('#t1'),t2=$('#t2'),f1=$('#f1'),f2=$('#f2'),seg=$$('#seg span'),J=['#j1','#j2','#j3'].map(s=>$(s)),C=['#c1','#c2','#c3'].map(s=>$(s));
+ while(true){
+  t1.textContent='';t2.textContent='';$('#v1').textContent='₱0.00';$('#v2').textContent='₱0.00';seg.forEach(s=>s.className='');J.forEach(j=>j.classList.remove('in'));C.forEach(c=>c.classList.remove('hit'));$('#ok').classList.remove('in');
+  await sleep(700);f1.classList.add('on');t1.classList.add('caret');await type(t1,'Dela Cruz Trading');t1.classList.remove('caret');f1.classList.remove('on');
+  await sleep(300);seg[2].className='on';await sleep(500);
+  f2.classList.add('on');t2.classList.add('caret');await type(t2,'₱10,000.00');t2.classList.remove('caret');f2.classList.remove('on');
+  $('#v1').textContent='₱1,200.00';$('#v2').textContent='₱11,200.00';await sleep(500);
+  for(const j of J){j.classList.add('in');await sleep(380)}
+  $('#ok').classList.add('in');await sleep(400);
+  for(const c of C){c.classList.add('hit');await sleep(220)}
+  await sleep(3600);
+ }
+}
+if(RM){$('#t1').textContent='Dela Cruz Trading';$('#t2').textContent='₱10,000.00';$('#v1').textContent='₱1,200.00';$('#v2').textContent='₱11,200.00';$$('#seg span')[2].className='on';$$('.jr').forEach(j=>j.classList.add('in'));$('#ok').classList.add('in')}else loop();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.steps,.plans')?([...el.parentNode.children].indexOf(el)*90):0)+'ms';io.observe(el)});
+// nav + bar
+const nav=$('#nav'),bar=$('#bar');addEventListener('scroll',()=>{nav.classList.toggle('s',scrollY>8);bar.classList.toggle('in',scrollY>window.innerHeight*.7)},{passive:true});
+// audience
+const A={o:[['Plain-word entries','Paid in full, part paid or on account. No debits and credits to learn.'],['Your deadlines in one list','The dashboard opens with what is due and what needs your OK.'],['Payroll that adds up','SSS, PhilHealth, Pag-IBIG and withholding computed for each run.'],['Approvals','Big entries from your bookkeeper wait for your OK before they post.']],
+a:[['Journals and ledgers','General journal, GL, trial balance, cash receipts and cash disbursements books.'],['Working papers','VAT worksheet and BIR working papers, tied to the posted entries.'],['Year-end package','Financial statements with comparatives and notes, plus 2316 and the alphalist.'],['Audit log','Every change is recorded with who made it and when.']]};
+function aud(k){const f=$('#feat');f.classList.remove('sw');void f.offsetWidth;f.classList.add('sw');f.innerHTML=A[k].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');$$('.tg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==k))}
+$$('.tg button').forEach(b=>b.onclick=()=>aud(b.dataset.a));aud('o');$('#feat').classList.remove('sw');
+// faq
+const Q=[['Do I need to know accounting?','No. You record what happened, like a sale, a bill or a payment, and Kahel writes the journal entries.'],
+['Does Kahel file with the BIR for me?','No. Kahel prepares the figures, worksheets and lists and reminds you when they are due. You or your accountant still file and pay through BIR channels.'],
+['Is this my official books of accounts?','Kahel keeps the soft copy of your books and its reports work as working papers. Kahel is not a BIR-accredited computerized accounting system, so ask your accountant or RDO what you need to register.'],
+['Can my accountant use it?','Yes. Invite them by email and pick their role. Each person who signs in uses one seat.'],
+['We use a fiscal year. Is that okay?','Yes. Set it during setup and the calendar, reports and financial statements follow it.']];
+$('#qa').innerHTML=Q.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}<i aria-hidden="true"></i></summary><p>${q[1]}</p></details>`).join('');
+}
+</script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
