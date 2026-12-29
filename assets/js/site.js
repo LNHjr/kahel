@@ -6,6 +6,9 @@ const KAHEL_CONFIG = {
   // Your Telegram bot's username, without the @ (example: KahelBot)
   telegramBot: "kahel_app_bot",
 
+  // Your Facebook page for Messenger (page username or page id)
+  facebookPage: "1599409729912227",
+
   // Limited offer: lifetime access for the first clients on each plan.
   // Update "claimed" whenever a lifetime slot on that plan is sold.
   // When claimed reaches total, that plan switches back to "annual plan".
@@ -54,6 +57,18 @@ const KAHEL_CONFIG = {
       a.rel = "noopener";
     } else {
       a.addEventListener("click", function (e) { e.preventDefault(); alertMissing("Telegram bot"); });
+    }
+  });
+
+  /* ---------- Message us on Facebook: opens the page's Messenger ---------- */
+  document.querySelectorAll("[data-messenger]").forEach(function (a) {
+    const page = (C.facebookPage || "").trim();
+    if (page) {
+      a.href = "https://m.me/" + encodeURIComponent(page);
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.addEventListener("click", function (e) { e.preventDefault(); alertMissing("Facebook page"); });
     }
   });
 
