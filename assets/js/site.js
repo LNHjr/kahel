@@ -32,9 +32,20 @@ const KAHEL_CONFIG = {
     }
   });
 
-  /* ---------- Get access: opens the Telegram bot ----------
-     ?start=<plan> tells the bot which plan the visitor tapped. */
+  /* ---------- Get access: opens the payment form ----------
+     ?plan=<plan> preselects the plan the visitor tapped.
+     The Custom plan goes to the message form instead. */
+  const siteRoot = (document.currentScript && document.currentScript.src)
+    ? new URL("../../", document.currentScript.src).href : "/";
   document.querySelectorAll("[data-getaccess]").forEach(function (a) {
+    const plan = (a.getAttribute("data-plan") || "").toLowerCase();
+    if (plan === "custom") { a.href = siteRoot + "index.html#contact"; return; }
+    a.href = siteRoot + "get-access.html" +
+      (/^(starter|duo|pro)$/.test(plan) ? "?plan=" + plan : "");
+  });
+
+  /* ---------- Message us on Telegram: opens the Telegram bot ---------- */
+  document.querySelectorAll("[data-telegram]").forEach(function (a) {
     const bot = (C.telegramBot || "").replace(/^@/, "").trim();
     if (bot) {
       const plan = a.getAttribute("data-plan") || "website";
