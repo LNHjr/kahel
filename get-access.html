@@ -90,7 +90,7 @@ footer img{height:24px}
 .payto .num{font-family:"Geist Mono",ui-monospace,monospace;font-size:26px;font-weight:500;letter-spacing:.02em;color:var(--ink)}
 .payto .who{color:var(--soft);font-size:14px;margin:2px 0 12px}
 .payto .amt{font-size:15px;color:var(--soft);margin:0}.payto .amt b{color:var(--ink)}
-.copy{min-height:36px;padding:0 14px;font-size:14px}
+.copy{min-height:36px;padding:0 14px;font-size:14px;margin-left:6px}
 .side{font-size:14px;color:var(--mute)}.side a{color:var(--kd)}
 .af fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
 .af legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
@@ -144,18 +144,18 @@ footer img{height:24px}
     <label class="opt"><input type="radio" name="plan" value="pro"><b>Pro</b><span>₱3,999 a year</span><small data-left="pro"></small></label>
    </div>
   </fieldset>
-  <label class="full">Business name <small>(as registered with the BIR)</small><input name="business" autocomplete="organization" required maxlength="200"></label>
+  <label class="full"><span>Business name <small>(as registered with the BIR)</small></span><input name="business" autocomplete="organization" required maxlength="200"></label>
   <label>Owner's full name<input name="owner" autocomplete="name" required maxlength="120"></label>
   <label>Mobile number<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="09XX XXX XXXX"></label>
   <label>Email for signing in<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-  <label>TIN <small>(optional)</small><input name="tin" inputmode="numeric" maxlength="20" placeholder="000-000-000-000"></label>
+  <label><span>TIN <small>(optional)</small></span><input name="tin" inputmode="numeric" maxlength="20" placeholder="000-000-000-000"></label>
   <fieldset class="full"><legend>Paid with</legend>
    <div class="meth">
     <label class="opt"><input type="radio" name="method" value="GCASH" checked><b>GCash</b></label>
     <label class="opt"><input type="radio" name="method" value="MAYA"><b>Maya</b></label>
    </div>
   </fieldset>
-  <label class="full">Reference number <small>(on your GCash or Maya receipt)</small><input name="pay_ref" required maxlength="60" autocomplete="off"></label>
+  <label class="full"><span>Reference number <small>(on your GCash or Maya receipt)</small></span><input name="pay_ref" required maxlength="60" autocomplete="off"></label>
   <label class="full">Receipt screenshot<input name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><span class="hint">JPG, PNG or PDF, up to 5 MB.</span></label>
   <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
   <label class="full ck"><input type="checkbox" name="consent" required><span>I agree to the Kahel <a href="terms.html" target="_blank">Terms and Conditions</a> and the <a href="privacy.html" target="_blank">privacy notice</a>, and that Kahel uses these details to check my payment and set up my account.</span></label>
@@ -177,7 +177,7 @@ footer img{height:24px}
  </div>
  <p class="fbase">© <span data-year>2026</span> Kahel. Made in the Philippines.</p>
 </div></footer>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=20261229"></script>
 <script>
 (function(){
 const ENDPOINT='https://zjrhxcftmclxlgmwtufs.supabase.co/functions/v1/access-order?action=submit';
