@@ -203,6 +203,13 @@ const KAHEL_CONFIG = {
     if (!cx) return;
     var S = 56, W = 0, H = 0, T = [], t0 = performance.now(), run = true;
     function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3); }
+    // Orange gradient across the sheet: light peach at the top left, Kahel orange at the bottom right.
+    var G = [[255, 226, 203], [255, 178, 122], [232, 98, 15]];
+    function tone(t) {
+      t = Math.max(0, Math.min(1, t * 1.15));
+      var i = t < .5 ? 0 : 1, f = t < .5 ? t * 2 : (t - .5) * 2, A = G[i], B = G[i + 1];
+      return "rgb(" + A.map(function (v, j) { return Math.round(v + (B[j] - v) * f); }).join(",") + ")";
+    }
     function build() {
       fit();
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -213,7 +220,7 @@ const KAHEL_CONFIG = {
         var nx = (x + S / 2 - W * fxp) / (W * .45), ny = (y + S / 2 - H * fyp) / (H * .8), dd = Math.sqrt(nx * nx + ny * ny), a = 1 - dd;
         if (a <= 0) continue;
         var ang = Math.random() * Math.PI * 2, r = 160 + Math.random() * 380;
-        T.push({ x: x, y: y, a: Math.min(1, a * 1.6), dx: Math.cos(ang) * r, dy: Math.sin(ang) * r, rot: (Math.random() - .5) * 2.4, del: dd * 1.1 + Math.random() * .5 });
+        T.push({ x: x, y: y, c: tone((x / W + y / H) / 2), a: Math.min(.9, a * 1.5), dx: Math.cos(ang) * r, dy: Math.sin(ang) * r, rot: (Math.random() - .5) * 2.4, del: dd * 1.1 + Math.random() * .5 });
       }
     }
     function draw(now) {
@@ -227,7 +234,7 @@ const KAHEL_CONFIG = {
         cx.globalAlpha = q.a * (.15 + .85 * p);
         cx.translate(q.x + q.dx * k + S / 2, q.y + q.dy * k + S / 2);
         cx.rotate(q.rot * k); cx.scale(sc, sc);
-        cx.fillStyle = "rgba(255,255,255,.55)"; cx.strokeStyle = "rgba(232,98,15,.22)"; cx.lineWidth = 1;
+        cx.fillStyle = q.c; cx.strokeStyle = "rgba(255,255,255,.8)"; cx.lineWidth = 1.5;
         cx.beginPath();
         if (cx.roundRect) cx.roundRect(-S / 2 + .5, -S / 2 + .5, S - 1, S - 1, 3 + 6 * k); else cx.rect(-S / 2 + .5, -S / 2 + .5, S - 1, S - 1);
         cx.fill(); cx.stroke(); cx.restore();
