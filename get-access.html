@@ -112,6 +112,7 @@ footer img{height:24px}
 .done h2{font-size:26px;margin-bottom:10px}.done p{color:var(--soft)}.done .ref{font-family:"Geist Mono",ui-monospace,monospace;color:var(--ink);font-weight:500}
 .sent .af{display:none}.sent .done{display:block}
 </style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1735378251457404');fbq('track','PageView');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -207,7 +208,7 @@ if(!d.get('consent'))return say('Please tick the box to agree to the Terms and t
 d.set('consent','yes');d.set('plan',f.plan.value.toUpperCase());
 b.disabled=true;b.textContent='Sending…';say('');
 try{const r=await fetch(ENDPOINT,{method:'POST',headers:{apikey:KEY},body:d});const j=await r.json().catch(()=>({}));
-if(r.ok&&j.ok){document.getElementById('doneref').textContent=j.ref||'';document.getElementById('doneemail').textContent=g('email');document.getElementById('box').classList.add('sent');document.getElementById('done').focus();return}
+if(r.ok&&j.ok){try{fbq('track','Lead',{value:{starter:999,duo:1499,pro:3999}[f.plan.value],currency:'PHP',content_name:f.plan.value})}catch(_){}document.getElementById('doneref').textContent=j.ref||'';document.getElementById('doneemail').textContent=g('email');document.getElementById('box').classList.add('sent');document.getElementById('done').focus();return}
 say(j.error||'We could not send your payment details just now. Please try again in a few minutes.','bad')}
 catch(_){say('We could not send your payment details just now. Please check your connection and try again.','bad')}
 b.disabled=false;b.textContent='Send payment details'});
