@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tl-PH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wala nang kaba tuwing BIR deadline | Kahel</title>
+<meta name="claude:search" content="Preview of a sign-up landing page for Kahel, a bookkeeping and BIR compliance guide app for Philippine small businesses. Visitors read the offer, watch a dashboard tutorial, compare three yearly plans and tap one orange button to get access. White page with orange accents, Taglish copy, plan cards and short FAQs.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Bookkeeping at BIR Compliance guide para sa negosyo. I-type ang sale o gastos in plain words, Kahel na ang gagawa ng journal entry. Mula ₱999 isang taon.">
+<meta name="theme-color" content="#E8620F">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--k:#E8620F;--kd:#B54708;--kt:#FFF3EA;--ink:#0F1B2A;--soft:#4F5D6C;--mute:#7A8794;--rule:#E4E8EC;--mist:#F6F7F9;--ok:#1F7A58;--okt:#E8F4EE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.08;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:12px;font:600 16px Geist,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.btn.o{background:var(--k);color:#fff}
+.btn.o:hover{background:var(--kd)}
+.btn.g{border-color:var(--rule);background:#fff;color:var(--ink)}
+.btn.g:hover{border-color:var(--ink)}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+section{padding:clamp(56px,8vw,104px) 0}
+.sh{max-width:640px;margin-bottom:40px}
+.sh h2{font-size:clamp(30px,3.8vw,44px)}
+.sh p{font-size:18px;color:var(--soft);margin:14px 0 0}
+
+/* top: logo only, no menu */
+.top{border-bottom:1px solid var(--rule)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top img{height:28px;width:auto;display:block}
+.top a{font-size:15px;font-weight:500;color:var(--soft);text-decoration:none}
+.top a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,88px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5vw,60px)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:46ch;margin:20px 0 24px}
+.price{font-size:17px;margin:0 0 18px}.price b{font-size:22px}
+.deal{border:1px solid #F7C9A6;background:var(--kt);border-radius:14px;padding:14px 16px;margin:0 0 22px;max-width:470px}
+.deal p{margin:0}.deal .t{font-weight:600;color:var(--kd)}
+.deal .s{font-size:14px;color:var(--soft);margin-top:4px}
+.go{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.go small{font-size:14px;color:var(--mute)}
+.vid{position:relative;display:block;width:100%;border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--ink);cursor:pointer;box-shadow:0 30px 60px -30px rgba(15,27,42,.45);aspect-ratio:16/9}
+.vid .shot{position:absolute;inset:0;opacity:.92}
+.vid .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--k);display:grid;place-items:center;box-shadow:0 10px 30px rgba(232,98,15,.5);transition:transform .2s}
+.vid:hover .play{transform:scale(1.06)}
+.vid .cap{position:absolute;left:12px;bottom:12px;background:rgba(15,27,42,.88);color:#fff;font-size:14px;font-weight:500;padding:6px 12px;border-radius:8px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* app screen crop: hides the app's top bar and side menu */
+.shot{overflow:hidden;background:#fff}
+.shot img{display:block;width:121.3%;max-width:none;height:auto;margin:-5.5% 0 0 -21.3%}
+.vid .shot img{margin-top:-5.5%}
+
+/* benefits */
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.bens{grid-template-columns:minmax(0,1fr)}}
+.ben{border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ben .shot{aspect-ratio:1126/540;border-bottom:1px solid var(--rule)}
+.ben div.b{padding:20px 22px 24px}
+.ben h3{font-size:21px;margin-bottom:8px}
+.ben p{color:var(--soft);margin:0}
+
+/* plans: same markup as the homepage, so site.js fills the lifetime counters */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+.pc{border:1px solid var(--rule);border-radius:16px;padding:24px;display:flex;flex-direction:column;background:#fff}
+.pc.best{border-color:var(--k);box-shadow:0 20px 44px -22px rgba(232,98,15,.5)}
+.pc h3{font-size:19px}
+.pc .a{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:10px 0 2px}
+.pc .a small{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
+.term{font-size:13px;color:var(--mute);margin-bottom:12px}
+.term s{margin-right:4px}
+.term [data-term]{color:var(--kd);font-weight:600}
+.offer{margin:4px 0 16px;padding:10px 12px;background:var(--kt);border-radius:10px}
+.offer-title{margin:0 0 7px;font-size:12px;font-weight:600;color:var(--kd);line-height:1.35}
+.meter{height:6px;background:#fff;border-radius:999px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--k);border-radius:999px}
+.offer-count{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--soft)}
+.pc .n{color:var(--soft);font-size:15px;margin-bottom:14px}
+.pc ul{list-style:none;padding:0;margin:0 0 22px;font-size:15px}
+.pc li{display:flex;gap:8px;padding:4px 0}
+.pc li svg{flex:none;color:var(--ok);margin-top:5px}
+.pc .btn{margin-top:auto}
+.note{text-align:center;color:var(--soft);font-size:15px;margin:22px 0 0}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr);gap:20px}}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--rule);position:relative}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
+details[open] summary i::after{transform:translate(-50%,-50%)}
+details p{color:var(--soft);max-width:62ch;margin:0 0 18px}
+
+/* closing band */
+.cta{border-radius:24px;padding:clamp(36px,6vw,64px);background:var(--k);color:#fff;text-align:center}
+.cta h2{font-size:clamp(30px,4.2vw,48px);max-width:20ch;margin:0 auto}
+.cta p{font-size:18px;color:#FFE9DA;margin:14px 0 26px}
+.cta .btn{background:var(--ink);color:#fff}
+.cta .btn:hover{background:#000}
+
+footer{border-top:1px solid var(--rule);padding:28px 0 96px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* phone: sign-up button stays in reach */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 14px 34px -10px rgba(15,27,42,.5)}
+.bar span{font-size:13px;line-height:1.3;color:#B5C1CD}.bar b{display:block;color:#fff;font-size:15px}
+.bar .btn{margin-left:auto;min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:700px){.bar{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="w">
+ <img src="assets/img/logo.png" alt="Kahel" width="79" height="28">
+ <a href="#" data-messenger>May tanong? I-message kami</a>
+</div></div>
+
+<main>
+<header class="hero"><div class="w">
+ <div>
+  <h1 data-v="h1">Wala nang kaba tuwing BIR deadline.</h1>
+  <p class="lead" data-v="lead">Resibo sa shoebox, Excel na magulo na, accountant na laging naghahabol? Sa Kahel, i-type mo lang ang sale o expense in plain words. Si Kahel na ang bahala sa journal entry, sa VAT, at sa pag-remind sa'yo bago ang bawat deadline.</p>
+  <p class="price num" data-v="price"><b>₱999</b> a year lang ang Starter, mga ₱83 a month.</p>
+  <div class="deal" id="deal">
+   <p class="t">Lifetime access para sa unang 20 clients ng bawat plan</p>
+   <p class="s num" id="left">Isang bayad lang, wala nang yearly renewal. Pag naubos ang slots, back to annual plan na.</p>
+  </div>
+  <div class="go">
+   <a class="btn o" data-cta data-plan="starter" href="https://librongkahel.online/get-access.html?plan=starter">Kunin na ang lifetime slot ko <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <small>GCash o Maya ang bayad. Kumpleto ang features kahit anong plan.</small>
+  </div>
+ </div>
+ <a class="vid" id="vid" href="https://www.youtube.com/watch?v=-HObn5f7zx8" target="_blank" rel="noopener" aria-label="Panoorin ang Dashboard tutorial video">
+  <span class="shot"><img src="assets/img/tour/dashboard.webp" alt="" width="1366" height="800"></span>
+  <span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+  <span class="cap">Silipin ang Kahel Dashboard</span>
+ </a>
+</div></header>
+
+<section style="background:var(--mist)"><div class="w">
+ <div class="sh"><h2>Ito ang gagaan agad sa'yo.</h2><p>Totoong screens ito ng Kahel app, hindi mockup.</p></div>
+ <div class="bens">
+  <div class="ben"><div class="shot"><img src="assets/img/tour/record-sale.webp" alt="Kahel screen for recording a sale with 12% VAT" width="1366" height="800" loading="lazy"></div><div class="b"><h3>I-type lang, si Kahel na ang bahala</h3><p>Ilagay ang sale o expense in plain words, walang debit at credit na kailangang aralin. Si Kahel na ang gagawa ng journal entry at magco-compute ng 12% VAT. Balanced lagi bago ma-post.</p></div></div>
+  <div class="ben"><div class="shot"><img src="assets/img/tour/compliance-calendar.webp" alt="Kahel filing calendar with BIR, SSS, PhilHealth and Pag-IBIG due dates" width="1366" height="800" loading="lazy"></div><div class="b"><h3>Wala nang malilimutang deadline</h3><p>BIR, SSS, PhilHealth at Pag-IBIG, nasa iisang calendar lahat. May email reminder ka bago dumating ang due date.</p></div></div>
+  <div class="ben"><div class="shot"><img src="assets/img/tour/bir-2307.webp" alt="Kahel BIR 2307 register of tax withheld" width="1366" height="800" loading="lazy"></div><div class="b"><h3>Ready na ang figures pag filing na</h3><p>VAT, withholding, 2307, 2316 at financial statements, galing lahat sa iisang records. Ang accountant mo, diretso na sa ledger at working papers.</p></div></div>
+ </div>
+</div></section>
+
+<section id="plans"><div class="w">
+ <div class="sh"><h2>Isang presyo kada taon. Kumpleto ang features.</h2><p>Pare-pareho ang features. Nagkakaiba lang sa dami ng users at employees sa payroll.</p></div>
+ <div class="plans">
+  <div class="pc" data-plan-card="starter"><h3>Starter</h3><div class="a num">₱999<small> / year</small></div><div class="term"><s data-annual>annual plan</s> <span data-term>or lifetime access</span></div>
+   <div class="offer" data-offer><p class="offer-title">Lifetime access for the first <span data-total>20</span> clients</p><div class="meter" role="progressbar" aria-label="Starter lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" data-meter><span style="width:0"></span></div><p class="offer-count num" data-offer-count></p></div>
+   <div class="n">Para sa solo owner</div><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>1 user</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Up to 5 employees sa payroll</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Every feature included</li></ul><a class="btn g" data-cta data-plan="starter" href="https://librongkahel.online/get-access.html?plan=starter">Get access</a></div>
+  <div class="pc best" data-plan-card="duo"><h3>Duo</h3><div class="a num">₱1,499<small> / year</small></div><div class="term"><s data-annual>annual plan</s> <span data-term>or lifetime access</span></div>
+   <div class="offer" data-offer><p class="offer-title">Lifetime access for the first <span data-total>20</span> clients</p><div class="meter" role="progressbar" aria-label="Duo lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" data-meter><span style="width:0"></span></div><p class="offer-count num" data-offer-count></p></div>
+   <div class="n">Owner + bookkeeper o accountant</div><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>2 users</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Up to 20 employees sa payroll</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Every feature included</li></ul><a class="btn o" data-cta data-plan="duo" href="https://librongkahel.online/get-access.html?plan=duo">Get access</a></div>
+  <div class="pc" data-plan-card="pro"><h3>Pro</h3><div class="a num">₱3,999<small> / year</small></div><div class="term"><s data-annual>annual plan</s> <span data-term>or lifetime access</span></div>
+   <div class="offer" data-offer><p class="offer-title">Lifetime access for the first <span data-total>20</span> clients</p><div class="meter" role="progressbar" aria-label="Pro lifetime slots claimed" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" data-meter><span style="width:0"></span></div><p class="offer-count num" data-offer-count></p></div>
+   <div class="n">Para sa lumalaking team</div><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>5 users</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Up to 80 employees sa payroll</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Every feature included</li></ul><a class="btn g" data-cta data-plan="pro" href="https://librongkahel.online/get-access.html?plan=pro">Get access</a></div>
+ </div>
+ <p class="note">May accounting firm ka na maraming clients? <a href="#" data-messenger style="color:var(--kd)">I-message kami</a> para sa Custom plan.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w faq">
+ <div><div class="sh" style="margin:0"><h2>May tanong ka pa? Normal 'yan.</h2><p>Ito ang madalas itanong. Kung wala rito ang sagot, i-message mo kami sa Facebook.</p></div><p style="margin-top:22px"><a class="btn g" href="#" data-messenger>I-message kami sa Facebook</a></p></div>
+ <div>
+  <details open><summary>BIR-ready ba 'to?<i aria-hidden="true"></i></summary><p>Inihahanda ni Kahel ang figures, worksheets at lists para sa 2550Q, 1601-C, 0619-E, 2307 at iba pa, at nire-remind ka bago ang bawat deadline. Ikaw o ang accountant mo pa rin ang magfa-file at magbabayad sa BIR. Paalala: hindi BIR-accredited computerized accounting system ang Kahel, kaya itanong sa accountant o RDO mo kung ano ang kailangang i-register.</p></details>
+  <details><summary>Paano magbayad?<i aria-hidden="true"></i></summary><p>Pili ka ng plan, bayad via GCash o Maya, tapos i-send ang form kasama ang screenshot ng resibo. Iche-check namin, tapos i-e-email ka namin pag ready na ang account mo, kadalasan within one working day.</p></details>
+  <details><summary>Ano'ng ibig sabihin ng lifetime access?<i aria-hidden="true"></i></summary><p>Ang unang 20 clients sa bawat plan, isang bayad lang sa parehong presyo, at wala nang babayaran kada taon. Pag puno na ang 20 slots ng isang plan, back to annual plan na ito.</p></details>
+  <details><summary>Hindi ako marunong ng accounting. Okay lang ba?<i aria-hidden="true"></i></summary><p>Oo naman. I-record mo lang ang nangyari, gaya ng benta, bill o bayad, at si Kahel na ang gagawa ng journal entries.</p></details>
+  <details><summary>Pwede bang pumasok din ang accountant ko?<i aria-hidden="true"></i></summary><p>Pwede. I-invite mo lang sila by email at piliin ang role nila. Isang user ang bawat taong nagsa-sign in, kaya Duo ang swak sa owner at bookkeeper.</p></details>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="cta"><h2>Isang bayad lang, habang may lifetime slot pa.</h2><p class="num">Mula ₱999 a year. GCash o Maya ang bayad.</p><a class="btn" data-cta data-plan="starter" href="https://librongkahel.online/get-access.html?plan=starter">Kunin na ang lifetime slot ko</a></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+ <span>© <span data-year>2026</span> Kahel. Made in the Philippines.</span>
+ <span><a href="https://librongkahel.online/terms.html">Terms</a> · <a href="https://librongkahel.online/privacy.html">Privacy notice</a></span>
+</div></footer>
+<div class="bar"><span><b class="num" data-v="bar">Starter ₱999 a year</b>Lifetime sa unang 20</span><a class="btn o" data-cta data-plan="starter" href="https://librongkahel.online/get-access.html?plan=starter">Kunin na</a></div>
+
+<script src="assets/js/site.js?v=20261229b"></script>
+<script>
+{
+// Ad B (accountants) links here with ?for=accountants: same page, accountant wording, Duo first.
+const acc=/^acc/i.test(new URLSearchParams(location.search).get('for')||'');
+const V={
+ h1:'Tigil na sa paghabol ng resibo ng clients mo.',
+ lead:"Iba-ibang Excel, resibong pinapadala sa chat, sabay-sabay na deadline. Sa Kahel, ang client mo na ang mag-e-encode ng sales at expenses in plain words, at balanced na ang bawat entry bago ma-post. Ikaw pa rin ang accountant nila, mas magaan lang ang trabaho.",
+ price:"<b>₱1,499</b> a year ang Duo: isang account para sa client mo at sa'yo.",
+ bar:'Duo ₱1,499 a year'
+};
+if(acc){
+ document.querySelectorAll('[data-v]').forEach(el=>{const t=V[el.dataset.v];if(t)el.innerHTML=t});
+ document.querySelectorAll('.hero [data-cta], .cta [data-cta], .bar [data-cta]').forEach(a=>{a.dataset.plan='duo';a.href='https://librongkahel.online/get-access.html?plan=duo'});
+}
+// Lifetime slots left, from the same counts as the homepage (assets/js/site.js)
+try{const lt=KAHEL_CONFIG.lifetime||{},P=[['starter','Starter'],['duo','Duo'],['pro','Pro']];
+ const s=P.map(([k,n])=>{const c=lt[k];return c?[n,Math.max(0,(+c.total||0)-(+c.claimed||0))]:null}).filter(x=>x&&x[1]>0);
+ if(s.length)document.getElementById('left').textContent='Slots na natitira: '+s.map(x=>x[0]+' '+x[1]).join(', ')+'. Isang bayad lang, wala nang yearly renewal.';
+ else document.getElementById('deal').hidden=true;
+}catch(_){}
+// Video: plays in place on the website; anywhere else the link opens YouTube
+const ID='-HObn5f7zx8',v=document.getElementById('vid');
+v.addEventListener('click',e=>{
+ if(!/librongkahel\.online$/.test(location.hostname))return;
+ e.preventDefault();
+ const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&rel=0';f.title='Kahel Dashboard tutorial';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+ v.replaceChildren(f);v.removeAttribute('href');v.style.cursor='default';
+});
+}
+</script>
+</body>
+</html>
